@@ -1,0 +1,66 @@
+{
+  "_comment": "Problem-card registry. Each card is a machine-adjudicable unit of work opened via .github/ISSUE_TEMPLATE/problem-card.yml, using the Universal Rubric (Object/Claim/Observable/Null/rho-baseline/Win/Kill/Scale-Test). A card without a machine-checkable Kill criterion is not a task. rho_baseline is bound to the tier in CI (arena -> neg_optimum; GLV keys rejected on generic instances). Tiers: A arena record, B capped-but-real measurement (a NUMBER, pre-declared 'not a break'), C representation-track moonshot. Negatives (KILLED) are first-class and re-openable.",
+  "rules_version": "1.0.0",
+  "tiers": {
+    "A": "Arena constant-factor record (src/solver/mod.rs). Floored at 0.707x (Shoup); par 0.886x.",
+    "B": "Capped-but-real measurement — a reproducible NUMBER, pre-declared NOT a break. Engineering ceiling only.",
+    "C": "Representation-track structural moonshot. Pre-registered; expected output is a citable NEGATIVE."
+  },
+  "cards": [
+    {
+      "id": "A-01",
+      "tier": "A",
+      "title": "Push the arena record from 0.80x toward par (0.886x -> 0.71x)",
+      "object": "scored generic-group oracle at bits=40, negation free",
+      "claim": "A negation-map DP-rho variant with tuned theta/W (Teske r-adding, Gaudry-Schost) lowers the mean group-op ratio.",
+      "null": "0.80x standing record; 0.707x Shoup floor on the mean.",
+      "rho_baseline": "neg_optimum",
+      "win": "Lower CI-separated mean over the secret-seed paired battery, at declared memory class.",
+      "kill": "No mean below the class record survives fresh-seed re-derivation (variance-luck, floor-integrity gate flags it).",
+      "scale_test": "Holds across bits in {28,40,48}.",
+      "status": "OPEN"
+    },
+    {
+      "id": "B-01",
+      "tier": "B",
+      "title": "Negation-ON on a bitsliced 32-walks/warp GPU kernel: step-reduction x throughput PRODUCT",
+      "object": "bitsliced GPU rho walker (ecc2k130-style), single target",
+      "claim": "Warp-shared canonicalization keeps the pipeline fed enough that (step reduction) x (warp throughput) > 1 vs negation-OFF.",
+      "null": "Wenger-Wolfger: negation omitted on the FPGA pipeline; SIMT is a different model.",
+      "rho_baseline": "neg_optimum",
+      "win": "A shipped measurement harness reports the two factors SEPARATELY and dimensioned; product > 1.",
+      "kill": "Throughput drop > sqrt2, i.e. product <= 1 (negation correctly stays omitted).",
+      "scale_test": "n/a (engineering measurement, capped at sqrt2).",
+      "status": "OPEN",
+      "not_a_break": true
+    },
+    {
+      "id": "B-02",
+      "tier": "B",
+      "title": "Joules/step and joules/DP: CUDA vs Vitis-FPGA, same curve",
+      "object": "ecc2k130 harness, both backends",
+      "claim": "Measured energy-per-useful-step and energy-per-DP differ by a definite factor, prices the omitted-negation sqrt2.",
+      "null": "No apples-to-apples measured energy artifact exists.",
+      "rho_baseline": "n/a (energy, not ops)",
+      "win": "A reproducible NVML/xbutil-instrumented artifact emitting joules/step and joules/DP + DP-communication energy fraction.",
+      "kill": "n/a (pure measurement; ~3-10x gap expected, engineering only).",
+      "scale_test": "n/a",
+      "status": "OPEN",
+      "not_a_break": true
+    },
+    {
+      "id": "C-01",
+      "tier": "C",
+      "title": "Representation-specific sub-birthday point decomposition (R6)",
+      "object": "membership-constrained Semaev PDP on generic E/F_p",
+      "claim": "A coordinate-aware algorithm solves the dimension-l membership decomposition in o(sqrt l) without a hidden list-merge.",
+      "null": "Every tested paradigm pays birthday-scale cost (R6 wall); Yokoyama 2020 lower bound.",
+      "rho_baseline": "neg_optimum",
+      "win": "field-op TotalCost exponent alpha<0.5 (upper CI) across >=3 fresh rungs + no masquerade + absolute beat at top.",
+      "kill": "alpha matches Yokoyama (>=0.5) with no shrinking tail across the ladder.",
+      "scale_test": "Exponent persists as bits grow; predict-then-verify on a held-out rung.",
+      "status": "OPEN",
+      "dead_end_overlap": ["DE-13", "DE-17"]
+    }
+  ]
+}

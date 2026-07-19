@@ -1,0 +1,125 @@
+name: standardization
+
+# Enforces the standardization layer (RULES.md constitution, adjudication tooling,
+# governance/policy docs, data schemas). Separate from `validate.yml` so a change
+# here cannot weaken the arena's correctness gates. Mark the `standardization` job
+# a REQUIRED status check on `main` (see GOVERNANCE.md).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: standardization-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  standardization:
+    name: standardization
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: install lint deps
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: metered-path fingerprint (drift guard)
+        run: python3 tools/fingerprint.py --check
+
+      - name: adjudicator self-tests
+        run: |
+          set -euo pipefail
+          python3 tools/adjudicate/exponent_fit.py --selftest
+          python3 tools/adjudicate/fallacy_checks.py --selftest
+          python3 tools/derive_instance.py --selftest
+
+      - name: JSON parses
+        run: |
+          set -euo pipefail
+          for f in conventions.json cards/registry.json first_blood/ladder.json \
+                   tools/score_schema_v1.json rules.fingerprint.json; do
+            python3 -c "import json,sys; json.load(open('$f')); print('ok', '$f')"
+          done
+
+      - name: YAML parses
+        run: |
+          set -euo pipefail
+          for f in adjudication/dead_ends.yaml \
+                   .github/ISSUE_TEMPLATE/problem-card.yml \
+                   .github/ISSUE_TEMPLATE/config.yml; do
+            python3 -c "import yaml,sys; yaml.safe_load(open('$f')); print('ok', '$f')"
+          done
+
+      - name: dead-end registry lint (>=17 kills, required fields)
+        run: |
+          python3 - <<'PY'
+          import yaml, sys
+          doc = yaml.safe_load(open("adjudication/dead_ends.yaml"))
+          kills = doc.get("kills", [])
+          req = {"id", "title", "tags", "scope", "kill_reason", "not_covered_by_this_kill"}
+          bad = [k.get("id","?") for k in kills if not req <= set(k)]
+          n_survey = [k for k in kills if str(k.get("id","")).startswith("DE-0") or str(k.get("id","")).startswith("DE-1")]
+          assert not bad, f"kills missing required fields: {bad}"
+          assert len(n_survey) >= 17, f"expected >=17 seeded survey kills, got {len(n_survey)}"
+          ids = [k["id"] for k in kills]
+          assert len(ids) == len(set(ids)), "duplicate kill ids"
+          print(f"OK: {len(kills)} kills, {len(n_survey)} survey-seeded, all well-formed.")
+          PY
+
+      - name: governance / policy docs present
+        run: |
+          set -euo pipefail
+          for f in RULES.md SCOPE.md DISCLOSURE.md SECURITY.md GOVERNANCE.md \
+                   LICENSE CITATION.cff conventions.json STANDARDIZATION_PROGRAM.md; do
+            test -s "$f" || { echo "::error::missing/empty required file: $f"; exit 1; }
+            echo "ok $f"
+          done
+
+      - name: rules_version consistency
+        run: |
+          python3 - <<'PY'
+          import json, re
+          rules = open("RULES.md").read()
+          m = re.search(r"rules_version[`:\s]+([0-9]+\.[0-9]+\.[0-9]+)", rules)
+          assert m, "no rules_version in RULES.md"
+          rv = m.group(1)
+          conv = json.load(open("conventions.json"))["rules_version"]
+          fp = json.load(open("rules.fingerprint.json"))["rules_version"]
+          assert rv == conv == fp, f"rules_version mismatch: RULES.md={rv} conventions={conv} fingerprint={fp}"
+          print(f"OK: rules_version {rv} consistent across RULES.md, conventions.json, rules.fingerprint.json")
+          PY
+
+      - name: score_schema smoke (required keys present in an example)
+        run: |
+          python3 - <<'PY'
+          import json
+          schema = json.load(open("tools/score_schema_v1.json"))
+          example = {"score": 788034.0,
+                     "metrics": {"correct": True, "ratio_to_rho": 0.80, "trials": 32},
+                     "memory_class": "C0", "rules_version": "1.0.0"}
+          # minimal structural check (no jsonschema dep): required keys + types.
+          for k in schema["required"]:
+              assert k in example, f"example missing required key {k}"
+          assert isinstance(example["metrics"]["correct"], bool)
+          assert example["metrics"]["ratio_to_rho"] >= 0
+          print("OK: score_schema_v1 required keys satisfied by example.")
+          PY
+
+      - name: summary
+        if: always()
+        run: |
+          {
+            echo "### Standardization checks"
+            echo "- fingerprint drift guard, adjudicator self-tests (exponent_fit / fallacy / derive_instance)"
+            echo "- JSON/YAML parse, dead-end registry lint, docs presence, rules_version consistency, score schema"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,62 @@
+{
+  "_comment": "Single source of truth for metric conventions and baseline keys. RULES.md is normative prose; this file is the machine-readable form that CI and tools/site read. Do not fork these numbers into other files — reference this one.",
+  "rules_version": "1.0.0",
+  "arena": {
+    "denominator": "rho_ref",
+    "rho_ref_formula": "sqrt(pi*n/2)",
+    "rho_ref_constant": 1.2533141373155003,
+    "reference_lines": {
+      "plain_rho": { "ratio": 1.0, "formula": "sqrt(pi*n/2)", "label": "plain rho (1.00x)" },
+      "negation_optimum_par": { "ratio": 0.8862269254527580, "formula": "sqrt(pi*n/4)", "label": "negation-map optimum (par)" },
+      "shoup_floor": { "ratio": 0.7071067811865476, "formula": "sqrt(n/2)", "label": "Shoup expectation floor" }
+    },
+    "headline_rendered_against": "negation_optimum_par",
+    "headline_note": "The site headline is rendered against PAR (0.886x), not against plain rho, so a standing 0.80x reads as '~10% short of par', never '20% past best-known'. rho_ref stays the fixed normalizing denominator in stored numbers.",
+    "score_statistic": "mean_over_trials",
+    "min_official_trials": 32,
+    "forbidden": [
+      "Adopting a MEASURED rho_control as the arena denominator (baseline-shopping).",
+      "Any GLV/endomorphism-boosted control on certified-generic curves (j not in {0,1728})."
+    ]
+  },
+  "representation_track": {
+    "primary_currency": "field_ops_total_cost",
+    "total_cost_terms": [
+      "relation_search",
+      "relation_validation",
+      "linear_algebra",
+      "false_positive_filter",
+      "amortized_precomputation",
+      "amortized_memory"
+    ],
+    "secondary_currency": "same_hardware_wall_clock_vs_control",
+    "control": {
+      "algorithm": "negation_map_rho",
+      "uses_glv": false,
+      "expected_constant": 0.8862269254527580,
+      "drift_tolerance": 0.05,
+      "note": "Control is pinned to negation-map-only rho on generic curves. A CI self-test fails if its measured constant drifts more than drift_tolerance from 0.886*sqrt(n)."
+    },
+    "measured_ec_iteration_crossref": {
+      "base": "~1.0*sqrt(l)",
+      "negation": "x sqrt2",
+      "glv": "x sqrt3",
+      "glv_plus_negation": "x sqrt6",
+      "status": "INFORMATIVE cross-reference only — never a leaderboard divisor."
+    }
+  },
+  "break_definition": {
+    "requires_ladder_rungs": 3,
+    "requires_alpha_upper_ci95_below": 0.5,
+    "requires_no_masquerade": true,
+    "requires_absolute_beat_at_top_rung": true,
+    "single_rung_status": "anomaly — not a claim",
+    "note": "A green from tools/adjudicate/* only UNLOCKS human review; it never confirms a break. See RULES.md."
+  },
+  "memory_classes": {
+    "C0": "O(1) walk (distinguished-point rho)",
+    "C1": "O(n^0.25) (Gaudry-Schost)",
+    "C2": "O(sqrt n) (BSGS / full table)",
+    "note": "Every arena score carries a memory class; beats_best promotes only within-or-below the same class. The board is a Pareto frontier."
+  }
+}

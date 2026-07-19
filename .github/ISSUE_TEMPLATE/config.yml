@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the rules first
+    url: https://github.com/aburan28/ecdlp-cost-challenge/blob/main/RULES.md
+    about: The constitution — metric conventions, the two tracks, and what "beats rho" means.
+  - name: Coordinated disclosure (do NOT open a public issue for a large/structural solve)
+    url: https://github.com/aburan28/ecdlp-cost-challenge/blob/main/DISCLOSURE.md
+    about: Solves on high-bit instances and any non-generic claim go through the private channel, never a public issue or PR.
