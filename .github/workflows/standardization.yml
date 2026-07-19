@@ -115,6 +115,27 @@ jobs:
           print("OK: score_schema_v1 required keys satisfied by example.")
           PY
 
+      - name: first-blood instances are provenance-rigid and seed-free
+        run: |
+          python3 - <<'PY'
+          import json, glob, subprocess, sys
+          bad = []
+          for f in sorted(glob.glob("first_blood/instance_public_*.json")):
+              d = json.load(open(f))
+              if "seed" in d or "k" in d:
+                  bad.append(f"{f}: has seed/k field (leak not closed)"); continue
+              if "preimage" not in d or "curve_index" not in d:
+                  bad.append(f"{f}: no provenance fields"); continue
+              out = subprocess.run(["python3", "tools/derive_instance.py", "verify", f],
+                                   capture_output=True, text=True)
+              res = json.loads(out.stdout)
+              if res.get("provenance") != "verified":
+                  bad.append(f"{f}: provenance {res.get('provenance')}")
+          if bad:
+              print("FAIL:"); [print("  " + m) for m in bad]; sys.exit(1)
+          print("OK: all First-Blood instances are provenance-rigid and carry no recoverable secret.")
+          PY
+
       - name: summary
         if: always()
         run: |
