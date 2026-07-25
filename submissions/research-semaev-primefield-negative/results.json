@@ -1,0 +1,31 @@
+{
+  "submission": "semaev-index-calculus-primefield-negative",
+  "solver": "aburan28",
+  "track": "representation",
+  "correct": true,
+  "instance": "verified-generic prime-field E(F_p), seed 0xC0FFEE, ladder bits 20-23",
+  "k": "recovered and verified (k*G==Q) at every tier; k is instance-specific and not hardcoded",
+  "classification": "OBSERVATION",
+  "costs": {
+    "group_adds": 0,
+    "scalar_muls": 0,
+    "field_adds": "free (meter does not count additions)",
+    "field_muls": "see scaling.json rungs (mul component of field_breakdown)",
+    "field_invs": "see scaling.json rungs (inv component of field_breakdown)",
+    "memory_bytes_peak": "factor base |F|=50 + relation list; O(|F|), constant in n",
+    "precompute_bytes": "factor-base build, O(|F|), constant in n",
+    "wall_time_ms": "see scaling.json rungs (solver_secs): ~2.1e4 ms (bits=20) to ~7.9e4 ms (bits=21)"
+  },
+  "baseline": {
+    "name": "same-hardware metered Pollard rho (repr_track/rho_control.py)",
+    "group_ops": "rho_ref sqrt(pi*n/2): 937 (b20), 1305 (b21), 2236 (b22), ~3200 (b23)",
+    "wall_time_ms": "see scaling.json rungs (ctrl_secs): ~4 ms (b20) to ~13 ms (b22)"
+  },
+  "speedup_vs_baseline": "none — index calculus is SLOWER than rho by a factor that grows with n (b2 exponent gap +0.82)",
+  "alpha_measured": 0.928,
+  "alpha_ci95": [0.4836, 1.3732],
+  "b2_exponent_gap": 0.822,
+  "b2_gap_ci95": [0.8222, 0.8222],
+  "verdict": "NO-ASYMPTOTIC-WIN",
+  "notes": "Honest negative finding: the canonical sub-sqrt ECDLP candidate (Semaev summation-polynomial index calculus, m=2) is Theta(n) (alpha~1) on prime fields E(F_p) because extension degree n=1 gives no Weil restriction to a square polynomial system, so the only decomposition method is the fix-one-variable search. Sub-sqrt index calculus requires extension degree >= 3 (Gaudry/Diem). The solver returns valid k at every tier; the negative is the asymptotic-attack goal, not correctness."
+}
