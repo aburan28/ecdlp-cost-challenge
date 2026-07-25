@@ -1,0 +1,148 @@
+{
+  "track": "representation",
+  "solver": "solve_index_calculus",
+  "seed": "0xC0FFEE",
+  "boot": 1000,
+  "timing_reps": 1,
+  "ladder_bits": [
+    20,
+    21,
+    22
+  ],
+  "rungs": [
+    {
+      "bits": 20,
+      "n": 558827,
+      "field_ops": 52526000,
+      "field_breakdown": {
+        "mul": 21558062,
+        "sqr": 29593232,
+        "inv": 1374706,
+        "total": 52526000
+      },
+      "mean_ops": 52526000,
+      "trial_ops": [
+        52526000
+      ],
+      "solver_secs": 21.347735999999998,
+      "ctrl_secs": 0.003897790999999984,
+      "solver_t": [
+        21.347735999999998
+      ],
+      "ctrl_t": [
+        0.003897790999999984
+      ],
+      "rho_ref": 937
+    },
+    {
+      "bits": 21,
+      "n": 1083473,
+      "field_ops": 201623289,
+      "field_breakdown": {
+        "mul": 94098113,
+        "sqr": 102939259,
+        "inv": 4585917,
+        "total": 201623289
+      },
+      "mean_ops": 201623289,
+      "trial_ops": [
+        201623289
+      ],
+      "solver_secs": 78.511183458,
+      "ctrl_secs": 0.0055499999999995,
+      "solver_t": [
+        78.511183458
+      ],
+      "ctrl_t": [
+        0.0055499999999995
+      ],
+      "rho_ref": 1305
+    },
+    {
+      "bits": 22,
+      "n": 3183409,
+      "field_ops": 294229090,
+      "field_breakdown": {
+        "mul": 134337678,
+        "sqr": 153359773,
+        "inv": 6531639,
+        "total": 294229090
+      },
+      "mean_ops": 294229090,
+      "trial_ops": [
+        294229090
+      ],
+      "solver_secs": 115.30242145800003,
+      "ctrl_secs": 0.012865374999989854,
+      "solver_t": [
+        115.30242145800003
+      ],
+      "ctrl_t": [
+        0.012865374999989854
+      ],
+      "rho_ref": 2236
+    },
+    {
+      "bits": 23,
+      "n": 7379167,
+      "field_ops": 1128218173,
+      "field_breakdown": {
+        "mul": 490648108,
+        "sqr": 612487838,
+        "inv": 25082227,
+        "total": 1128218173
+      },
+      "mean_ops": 1128218173,
+      "trial_ops": [
+        1128218173
+      ],
+      "solver_secs": 429.5535184160001,
+      "ctrl_secs": 0.005564542000001893,
+      "solver_t": [
+        429.5535184160001
+      ],
+      "ctrl_t": [
+        0.005564542000001893
+      ],
+      "rho_ref": 3405
+    }
+  ],
+  "b1_field_ops": {
+    "alpha": 0.9284,
+    "alpha_ci95": [
+      0.4836,
+      1.3732
+    ],
+    "c": 320.58822,
+    "r2": 0.81044,
+    "holdout": {
+      "bits": 23,
+      "n": 7379167,
+      "measured_ops": 1128218173,
+      "predicted_ops": 654443255,
+      "pi95": [
+        192212459,
+        2228242518
+      ],
+      "sd_param_log": 0.62509,
+      "sd_meas_log": 0.0,
+      "z": 0.871,
+      "pass": true
+    },
+    "shoup_alpha": 0.5,
+    "authoritative": true
+  },
+  "b2_rho_race": {
+    "beta_solver": 1.0414,
+    "beta_control": 0.2193,
+    "exponent_gap": 0.8222,
+    "gap_ci95": [
+      0.8222,
+      0.8222
+    ],
+    "gap_r2": 0.6677,
+    "role": "corroborator",
+    "note": "large-n instrument; toy-size exponents are overhead-limited"
+  },
+  "verdict": "NO-ASYMPTOTIC-WIN"
+}

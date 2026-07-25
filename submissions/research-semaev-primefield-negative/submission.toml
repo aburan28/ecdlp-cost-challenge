@@ -1,0 +1,30 @@
+[submission]
+name = "semaev-index-calculus-primefield-negative"
+solver = "aburan28"
+track = "representation"
+algorithm_family = "summation-polynomial-index-calculus"
+date = "2026-07-23"
+
+[capabilities]
+uses_rho = false
+uses_bsgs = false
+uses_distinguished_points = false
+uses_negation_map = false
+uses_representation = true
+uses_oracle_tokens_only = false
+
+[claim]
+# The canonical sub-√n CANDIDATE, measured on prime fields. Expected α for the
+# m=2 decomposition SEARCH on E(F_p) (n=1, no Weil restriction) is ≈1 — NOT
+# sub-√n. This submission documents that negative result honestly.
+expected_alpha = 1.00
+expected_memory_alpha = 0.25
+mechanism = "Semaev S_3 summation-polynomial index calculus, m=2, on prime-field E(F_p): build a fixed small factor base of x-coordinates, decompose random R=aG+bQ into eps1*P(x1)+eps2*P(x2) by solving the S_3 quadratic in x2 for each factor-base x1, collect relations over Z/nZ, and solve for k. On a prime field (extension degree n=1) there is no Weil restriction to a square polynomial system, so the only decomposition method is the fix-one-variable search, whose cost is Theta(n) field ops (alpha~1)."
+falsifier = "Measured b1 field-op exponent alpha >= 0.5 (specifically ~1) with held-out verification passing, AND b2 wall-clock gap vs rho decisively positive (solver slower than rho with a gap that widens with n). Both would show the canonical sub-√n candidate is NOT sub-√n on prime fields."
+
+[validation]
+train_bits = [20, 21, 22]
+holdout_bits = [23]
+trials = 1
+seeds = 1
+rho_baseline = "same-hardware metered rho (repr_track/rho_control.py)"
