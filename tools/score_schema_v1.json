@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ecdlp.fail/schemas/score_schema_v1.json",
+  "title": "ECDLP Cost Challenge arena score (v1)",
+  "description": "Frozen shape of score.json. score.json is a benchmark OUTPUT re-derived by the trusted harness; a contestant-authored score.json is rejected by CI. Every row should stamp rules_version + fingerprint + memory_class so it self-describes which constitution produced it (see RULES.md, conventions.json).",
+  "type": "object",
+  "required": ["score", "metrics"],
+  "additionalProperties": true,
+  "properties": {
+    "score": {
+      "description": "Mean counted group operations over the trial battery. Lower is better.",
+      "type": "number",
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["correct", "ratio_to_rho"],
+      "properties": {
+        "correct": {
+          "description": "True iff the solver recovered k with k*P == Q on the real curve.",
+          "type": "boolean"
+        },
+        "ratio_to_rho": {
+          "description": "score / rho_ref, rho_ref = sqrt(pi*n/2). The fixed normalizing denominator (never a measured control).",
+          "type": "number",
+          "minimum": 0
+        },
+        "trials": { "type": "integer", "minimum": 1 },
+        "mean_ops": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "memory_class": {
+      "description": "Space regime of the solver: C0=O(1) walk, C1=O(n^0.25), C2=O(sqrt n). Required for records so a full-memory 0.71x is not confused with an algorithmic gain.",
+      "type": "string",
+      "enum": ["C0", "C1", "C2"]
+    },
+    "rules_version": {
+      "description": "The RULES.md semver this score was produced under.",
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "fingerprint": {
+      "description": "sha256 of the metered path (tools/fingerprint.py) at scoring time.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "instance_seed": { "type": ["integer", "string"] },
+    "token_seed": { "type": ["integer", "string"] },
+    "bits": { "type": "integer", "minimum": 1 }
+  }
+}

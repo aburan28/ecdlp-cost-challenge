@@ -1,0 +1,88 @@
+name: Problem card
+description: Propose a machine-adjudicable unit of work (arena record, capped-but-real measurement, or representation-track moonshot).
+title: "[card] <short title>"
+labels: ["problem-card"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A problem card follows the Universal Rubric. **A card without a machine-checkable Kill criterion is not a task.**
+        See `RULES.md`, `cards/registry.json`, and `adjudication/dead_ends.yaml`. Honest **negative** results are first-class and rewarded.
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Tier
+      description: A = arena constant-factor record · B = capped-but-real measurement (a NUMBER, not a break) · C = representation-track moonshot.
+      options:
+        - "A — arena record (src/solver/mod.rs; floored 0.707x, par 0.886x)"
+        - "B — capped-but-real measurement (engineering ceiling; pre-declared NOT a break)"
+        - "C — representation-track moonshot (pre-registered; expected output is a citable negative)"
+    validations:
+      required: true
+  - type: input
+    id: object
+    attributes:
+      label: Object
+      description: Exact curve / field / group / system under test.
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim
+      description: What would constitute the result. For a break, state it as an exponent, not a single instance.
+    validations:
+      required: true
+  - type: input
+    id: observable
+    attributes:
+      label: Observable
+      description: The measurable signal (counted group/field ops; never wall-clock alone).
+    validations:
+      required: true
+  - type: input
+    id: null_expectation
+    attributes:
+      label: "Null (rho expectation)"
+      description: The generic/Pollard-rho expectation this must beat.
+    validations:
+      required: true
+  - type: dropdown
+    id: rho_baseline
+    attributes:
+      label: rho baseline key
+      description: Bound to tier in CI. Arena/representation on generic curves MUST use neg_optimum; GLV keys are rejected on certified-generic instances.
+      options:
+        - "neg_optimum (0.886x — negation-map optimum)"
+        - "plain_rho (1.00x — only if negation is genuinely unavailable; justify)"
+        - "n/a (energy/measurement card)"
+    validations:
+      required: true
+  - type: textarea
+    id: win
+    attributes:
+      label: Win criterion
+      description: Evidence that would threaten/beat rho (or land the measurement). Be specific and reproducible.
+    validations:
+      required: true
+  - type: textarea
+    id: kill
+    attributes:
+      label: Kill criterion (MACHINE-CHECKABLE)
+      description: The concrete, re-runnable condition under which this card is refuted. Required.
+    validations:
+      required: true
+  - type: input
+    id: scale_test
+    attributes:
+      label: Scale test
+      description: How the signal must persist as bit size grows (>=3 rungs for a break; predict-then-verify).
+    validations:
+      required: true
+  - type: input
+    id: dead_end_check
+    attributes:
+      label: Dead-end registry check
+      description: List any adjudication/dead_ends.yaml IDs your idea overlaps, and how yours falls OUTSIDE their scope.
+    validations:
+      required: false

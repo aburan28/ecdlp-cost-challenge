@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, its instances, or its results, please cite it."
+title: "The Generic Prime-Field ECDLP Cost Challenge"
+abstract: >-
+  An executable generic-group (Shoup) oracle that scores elliptic-curve
+  discrete-log solvers by counted group operations, plus a representation track
+  for non-generic attacks verified by k*G == Q. A falsification-and-measurement
+  program: validated constant-factor records, reproducible killed hypotheses, and
+  a pre-registered moonshot, governed by RULES.md and a coordinated-disclosure
+  policy.
+type: software
+authors:
+  - family-names: Buran
+    given-names: Adam
+    alias: aburan28
+repository-code: "https://github.com/aburan28/ecdlp-cost-challenge"
+url: "https://ecdlp.fail"
+license: Apache-2.0
+keywords:
+  - ECDLP
+  - Pollard rho
+  - generic group model
+  - cryptanalysis
+  - benchmark
+version: "1.0.0"

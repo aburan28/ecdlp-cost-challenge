@@ -1,0 +1,146 @@
+# Dead-end / prior-art registry for the representation & arena tracks.
+#
+# Seeded with the 17 adversarially-verified kills from the frontier survey
+# (POLLARD_RHO_FRONTIER.md) plus the lab's standing walls. On a technique-tag
+# hit, CI posts a SOFT, REVERSIBLE comment ("prior-art overlap — explain the
+# difference"); it NEVER closes a PR and NEVER asserts the claim is dead. Each
+# kill carries an explicit `scope` predicate and a `not_covered_by_this_kill`
+# boundary so a genuinely novel variant is not entombed.
+#
+# Trigger on REFEREE-assigned tags, not submitter self-tags. Re-openable at any
+# time with a new artifact that falls outside `scope`.
+
+version: 1
+kills:
+  - id: DE-01
+    title: Learned/ML iteration function to close the 1.29->1.253 mixing gap
+    tags: [ml-walk, learned-partition, mixing-constant, neural-distinguisher]
+    scope: additive/r-adding walks on a prime-order subgroup
+    kill_reason: >
+      <3% ceiling, already free via larger r; "mix faster than random" is
+      self-defeating (correlation -> degenerate 0=0 collisions).
+    not_covered_by_this_kill: a walk that provably lowers per-step COST (not step count).
+
+  - id: DE-02
+    title: Learned lane-uniform fruitless-cycle escape to recover sqrt2 on bitslice/FPGA
+    tags: [negation-map, fruitless-cycle, bitslice, simd, learned-escape]
+    scope: memoryless iteration function required by parallel DP rho
+    kill_reason: >
+      Any lane/schedule-keyed escape breaks the memoryless-function property, so
+      colliding walks never reach a shared distinguished point. Correctness failure.
+    not_covered_by_this_kill: point-determined (not schedule-determined) canonical escapes.
+
+  - id: DE-03
+    title: Finite-r mixing via non-uniform partitions / correlated step-sets
+    tags: [mixing-constant, partition-design, teske]
+    scope: r-adding walk constant on generic curves
+    kill_reason: KMPT + Teske pin equal partitions as optimal; every lever moves the constant the wrong way.
+    not_covered_by_this_kill: nothing known; treat new claims here as very-low-prior.
+
+  - id: DE-04
+    title: Quotient-mixing perturbation near automorphism fixed points
+    tags: [automorphism, fixed-point, quotient-walk]
+    scope: prime-order subgroup
+    kill_reason: There are zero non-identity fixed points in a prime-order subgroup; the mechanism is absent.
+    not_covered_by_this_kill: composite-order or full-group settings (out of challenge scope anyway).
+
+  - id: DE-05
+    title: Epoch-synchronized (step-keyed) fruitless-cycle escape
+    tags: [negation-map, fruitless-cycle, epoch, schedule-keyed]
+    scope: parallel DP rho
+    kill_reason: A step-keyed schedule imposes a sqrt(T) state penalty that brackets sqrt2 from below for all T>=2. Clean impossibility.
+    not_covered_by_this_kill: none.
+
+  - id: DE-06
+    title: Porting RCKangaroo K=1.15 to full-group rho
+    tags: [kangaroo, interval-dlp, negation-map, constant-factor]
+    scope: full-group rho (not interval DLP)
+    kill_reason: K=1.15 is an interval-kangaroo coefficient; full-group rho's only lever is the same sqrt2 BLS-2011 measured at 1.29x. Non-transferable.
+    not_covered_by_this_kill: interval-DLP submissions (a different problem than the challenge).
+
+  - id: DE-07
+    title: '"Provable net-negativity of negation on a bitslice" as a theorem'
+    tags: [negation-map, bitslice, lower-bound]
+    scope: SIMD/bitslice negation realization
+    kill_reason: Falsified by BLS's existing >1 SIMD measurement; the only provable version assumes away the fast scheme. Vacuous.
+    not_covered_by_this_kill: a MEASURED throughput-vs-step-reduction product on specific hardware (that is a real number, tier B).
+
+  - id: DE-08
+    title: rho robustness under DP loss/corruption as a speedup (spot fleets)
+    tags: [distinguished-points, fault-tolerance, ops]
+    scope: cost-model, not algorithm
+    kill_reason: Penalty is bounded 1/(1-f); the final Q=kP check is one scalar-mult. Ops arbitrage, not cryptanalysis.
+    not_covered_by_this_kill: nothing algorithmic.
+
+  - id: DE-09
+    title: Re-fitting golden-collision constants for "multi-target ECDLP"
+    tags: [multi-target, golden-collision, mitm]
+    scope: ECDLP rho (every collision useful)
+    kill_reason: Category error; those constants govern MITM/claw (N^3/w), not ECDLP rho. Already re-measured for SIKE.
+    not_covered_by_this_kill: genuine multi-target amortization (tier B measurement), which is separately bounded.
+
+  - id: DE-10
+    title: Second-order erosion of vOW linear speedup at extreme P
+    tags: [parallelization, distinguished-points, van-oorschot-wiener]
+    scope: buildable P and M
+    kill_reason: Transient ~M/(theta*sqrt N) ~ 1-3% for any buildable M; vOW already fence off the O(1) regime.
+    not_covered_by_this_kill: none of leaderboard relevance.
+
+  - id: DE-11
+    title: x-only (Montgomery differential) r-adding walk
+    tags: [x-only, montgomery, differential-add, arithmetic]
+    scope: additive walk step arithmetic
+    kill_reason: Differential add needs x(R-M) which changes every step; sqrt-escape costs more than the inversion saved; its sqrt2 collides with the negation map you already have.
+    not_covered_by_this_kill: a measured per-step arithmetic win from complete/projective formulas (tier B).
+
+  - id: DE-12
+    title: Lazy/reduced-radix reduction across the batch-inversion chain
+    tags: [field-arithmetic, batch-inversion, lazy-reduction]
+    scope: Montgomery batch-inversion multiply chain
+    kill_reason: The chain is a pure multiply chain with nothing additive to defer; gECC uses saturated limbs for exactly this reason. Structurally vacuous.
+    not_covered_by_this_kill: none.
+
+  - id: DE-13
+    title: Prime-field point decomposition without high-degree Semaev
+    tags: [index-calculus, semaev, point-decomposition, prime-field]
+    scope: E/F_p, generic prime order
+    kill_reason: Any faithful decomposition IS a Semaev relation up to birational coords; yield ~m^2/2p forces m~sqrt p. Yokoyama et al. 2020 close it.
+    not_covered_by_this_kill: extension fields (Gaudry-Diem) — but those are out of the generic-prime challenge scope.
+
+  - id: DE-14
+    title: Non-linearized quasi-subfield polynomials (char>2)
+    tags: [quasi-subfield, index-calculus, extension-field]
+    scope: prime / small-char curves
+    kill_reason: Needs beta<=0.1, best-ever 0.7, beta<3/4 impossible (Euler-Petit 2021); and it is index calculus on extension fields, not rho, not prime curves.
+    not_covered_by_this_kill: a concrete low-degree quasi-subfield polynomial exhibited for a specific (n,q) (a structural falsifier, still worth logging).
+
+  - id: DE-15
+    title: Deployment-cost model for DLP-preprocessing vs a ubiquitous base point
+    tags: [preprocessing, cgk, fixed-generator, amortization]
+    scope: repeated targets on a fixed generator
+    kill_reason: CGK ST^2=Omega(N) tight + Bernstein-Lange 2012 already concretize it; multi-target rho dominates on total work; at ECC2K-130 the table costs more than solving.
+    not_covered_by_this_kill: a BL-vs-CGK head-to-head interval benchmark (tier B measurement, genuinely unpublished).
+
+  - id: DE-16
+    title: Honest AT-cost quantum-walk claw for ECDLP with QRAM costed
+    tags: [quantum, quantum-walk, qram, claw]
+    scope: AT-cost model with QRAM charged
+    kill_reason: Transfers verbatim from Jaques-Schanck 2019/103 — classical control hardware runs vOW faster; N^(2/3)-qubit QRAM dwarfs any classical footprint.
+    not_covered_by_this_kill: Shor (a different, poly-time, non-rho attack — out of scope here).
+
+  - id: DE-17
+    title: Average-case / representation-exploiting heuristic rho over F_p
+    tags: [representation, heuristic, coordinate-bias, distinguisher]
+    scope: generic E/F_p
+    kill_reason: Any detectable coordinate bias is a partial-DL oracle random-self-reducibility amplifies to a full break; it would BE the solution, not a heuristic.
+    not_covered_by_this_kill: an actual exhibited bias with a working amplification (that IS a break — route to adjudication, not to this kill).
+
+  - id: DE-W1
+    title: 'Arena wall: sub-0.707x MEAN generic score'
+    tags: [arena, shoup-floor, constant-factor, generic-lower-bound]
+    scope: scored generic-group arena (negation free)
+    kill_reason: >
+      Expected score is floored at sqrt(n/2)=0.707x by Shoup; negation-map rho
+      reaches ~0.886x. A single lucky run can dip below by variance (not a record).
+      No generic method averages below 0.707x.
+    not_covered_by_this_kill: representation-track (non-generic) attacks, which are unscored and verified by k*G==Q.

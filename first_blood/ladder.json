@@ -1,0 +1,24 @@
+{
+  "_comment": "The canonical scaling ladder for the representation track. A BREAK is an exponent fit across >=3 rungs (tools/adjudicate/exponent_fit.py), never a single instance. Toy rungs are solvable and used to fit the cost curve; challenge rungs are unsolved. The challenge instances have been regenerated provenance-rigid: curve (p,a,b,G) derived from the public `preimage` by a first-hit rule (audit with tools/derive_instance.py verify), k drawn from os.urandom and discarded so it is genuinely unknown. The old seed-derived (k-recoverable) instances are retired.",
+  "rules_version": "1.0.0",
+  "provenance_status": "provenance-rigid",
+  "preimage": "ecdlp.fail/first-blood/NUMS/v1",
+  "preimage_note": "Public NUMS preimage. A future regeneration SHOULD upgrade this to a future-dated public randomness beacon pulse (fixed before generation) to remove any residual preimage-grinding freedom; genericity is already enforced by the verifier regardless.",
+  "rungs": [
+    { "bits": 32,  "role": "toy-fit",    "solvable": true,  "note": "cheap full solve; ladder anchor" },
+    { "bits": 40,  "role": "toy-fit",    "solvable": true,  "note": "arena official tier" },
+    { "bits": 48,  "role": "toy-fit",    "solvable": true,  "note": "stretch; batched protocol" },
+    { "bits": 56,  "role": "toy-holdout","solvable": true,  "note": "predict-then-verify holdout rung" },
+    { "bits": 80,  "role": "challenge",  "solvable": false, "instance": "instance_public_80.json" },
+    { "bits": 88,  "role": "challenge",  "solvable": false, "instance": "instance_public_88.json" },
+    { "bits": 96,  "role": "challenge",  "solvable": false, "instance": "instance_public_96.json" },
+    { "bits": 112, "role": "challenge",  "solvable": false, "instance": "instance_public_112.json" },
+    { "bits": 128, "role": "moonshot",   "solvable": false, "instance": "instance_public_128.json" }
+  ],
+  "fit_requirements": {
+    "min_rungs_for_break": 3,
+    "alpha_upper_ci95_below": 0.5,
+    "predict_then_verify": "fit on lower rungs, verify the prediction on a held-out higher rung before any claim",
+    "reference": "tools/adjudicate/exponent_fit.py"
+  }
+}

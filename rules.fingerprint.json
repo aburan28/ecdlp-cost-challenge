@@ -1,0 +1,64 @@
+{
+  "_comment": "Self-computing fingerprint of the trusted metered path. CI runs `python3 tools/fingerprint.py --check`. If the metered code changed, bump RULES.md rules_version (MAJOR if it changes number-to-number comparability) and re-run `--write`. See RULES.md \u00a7Metered path.",
+  "rules_version": "1.0.0",
+  "algorithm": "sha256",
+  "metered_path": [
+    "src/oracle.rs",
+    "src/bin/oracle.rs",
+    "src/curve.rs",
+    "src/field.rs",
+    "src/instance.rs",
+    "src/rng.rs",
+    "src/client.rs",
+    "src/lib.rs",
+    "src/bin/gen_instance.rs"
+  ],
+  "files": [
+    {
+      "path": "src/oracle.rs",
+      "sha256": "0af16c36429a5038f28c15687c43ba2f22da8f57851f120147b74e6899f05eff",
+      "bytes": 9871
+    },
+    {
+      "path": "src/bin/oracle.rs",
+      "sha256": "06fa32d7da14a2dd504935d9b88a421c7961b6698c7e459567d95f92ff89ced6",
+      "bytes": 16817
+    },
+    {
+      "path": "src/curve.rs",
+      "sha256": "cd4999385ba67f48cb47245c0105643279532bcce877dba9cf079350ece1ce75",
+      "bytes": 4159
+    },
+    {
+      "path": "src/field.rs",
+      "sha256": "5feddecdfbd3d324104eefae55ef3b1957101ec9727d7b7ee643aef6f1082fde",
+      "bytes": 1738
+    },
+    {
+      "path": "src/instance.rs",
+      "sha256": "7c8640f0462977b80c3fc1139042acbec41bee38d9b90db20cfb9fb8ebd0d3fd",
+      "bytes": 8669
+    },
+    {
+      "path": "src/rng.rs",
+      "sha256": "d35a4199ef4917aa1a9800b5eda82d3ceff6acd7db4811568e028539afb0c15f",
+      "bytes": 1820
+    },
+    {
+      "path": "src/client.rs",
+      "sha256": "a11fac3aba15c4185044b3c2c9105394f6c69080c4f279616a958bb7df215ca3",
+      "bytes": 5562
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "5ebb5be4737c784b7ddd831e0ab0961a59d3137d55521f679815e1139efff8e4",
+      "bytes": 679
+    },
+    {
+      "path": "src/bin/gen_instance.rs",
+      "sha256": "8558a78748a4fe428bae2f57b67849046a1683344a744a3a2484da99580e4264",
+      "bytes": 800
+    }
+  ],
+  "digest": "233754b78b7e362153f3b15291c1b68c39accc9a056a86b021a14a6fc8f59603"
+}
